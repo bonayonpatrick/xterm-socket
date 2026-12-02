@@ -30,11 +30,12 @@ if os.getenv("RAILWAY_STATIC_URL"):
     """)
 else:
     os.system("""
-    wget https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-minirootfs-3.23.0-x86_64.tar.gz &&
-    mkdir alpine-root &&
-    tar -xzf alpine-minirootfs-3.23.0-x86_64.tar.gz -C alpine-root &&
-    wget https://proot.gitlab.io/proot/bin/proot &&
-    chmod +x proot
+        VERSION=$(wget -qO- https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/ | grep -oE 'alpine-minirootfs-[0-9.]+-x86_64.tar.gz' | sort -Vu | tail -n 1) &&
+        wget -O alpine-minirootfs.tar.gz "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/$VERSION" &&
+        mkdir -p alpine-root &&
+        tar -xzf alpine-minirootfs.tar.gz -C alpine-root &&
+        wget -O proot https://proot.gitlab.io/proot/bin/proot &&
+        chmod +x proot
     """)
 
 logging.getLogger("werkzeug").setLevel(logging.ERROR)

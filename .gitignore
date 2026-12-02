@@ -6,3 +6,7 @@ venv
 build
 __pycache__
 .uploads
+alpine-root
+uploads
+*.gz
+proot
