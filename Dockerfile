@@ -29,4 +29,4 @@ COPY xterm_socket ./xterm_socket
 EXPOSE 10000
 
 # Set TERMINAL_PASSWORD (and optionally TERMINAL_USER) in Render's environment settings.
-CMD ["python", "-m", "xterm_socket", "--upload-dir", "alpine-root/root/upload", "--command", "./proot", "--cmd-args=-0 -r ./alpine-root -w / -b /dev -b /proc -b /sys /bin/sh"]
+CMD ["python", "-m", "xterm_socket", "--upload-dir", "alpine-root/root/upload", "--command", "./proot", "--cmd-args=-0 -r ./alpine-root -w /root -b /dev -b /proc -b /sys /bin/sh"]

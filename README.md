@@ -31,7 +31,7 @@ Optional health check path: `/ping`. File upload/download is at `/upload`.
 ## Enter Alpine RootFS manually
 
 ```bash
-./proot -0 -r ./alpine-root -w / -b /dev -b /proc -b /sys /bin/sh
+./proot -0 -r ./alpine-root -w /root -b /dev -b /proc -b /sys /bin/sh
 ```
 
 ## Fix DNS Issues
