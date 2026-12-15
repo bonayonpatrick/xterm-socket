@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Files</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: sans-serif; margin: 1rem">
+    <form method="post" action="{{ url_for('files.upload_files') }}" enctype="multipart/form-data">
+        <input type="file" name="file" multiple>
+        <input type="submit" value="Upload">
+    </form>
+    <ul>
+        {% for name, size in files %}
+        <li><a href="{{ url_for('files.download', name=name) }}">{{ name }}</a> {{ "{:,}".format(size) }} bytes</li>
+        {% else %}
+        <li>No files yet</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.git
+.vscode
+.DS_Store
+venv
+__pycache__
+*.egg-info
+build
+dist
+uploads
+alpine-root
+proot
+*.gz
