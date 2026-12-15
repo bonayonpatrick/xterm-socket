@@ -1,0 +1,12 @@
+ 
+can u fix the code structure of my code so i can maintain it easily, fix every bugs that could possibly happen, and fix all the code, clean the code, remove redundancy and make it easier to read, but dont overdo the multiline codes, i want single line code if its not really that long
+
+add termux like buttons like ctrl, esc, alt and so on, like termux ui
+
+ make a dockerfile on this code, put this to dockerfile, because im using render.com
+ VERSION=$(wget -qO- https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/ | grep -oE 'alpine-minirootfs-[0-9.]+-x86_64.tar.gz' | sort -Vu | tail -n 1) &&
+        wget -O alpine-minirootfs.tar.gz "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/$VERSION" &&
+        mkdir -p alpine-root &&
+        tar -xzf alpine-minirootfs.tar.gz -C alpine-root &&
+        wget -O proot https://proot.gitlab.io/proot/bin/proot &&
+        chmod +x proot

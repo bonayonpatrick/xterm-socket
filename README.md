@@ -20,6 +20,7 @@ TERMINAL_PASSWORD=changeme python -m xterm_socket --command bash
 | `TERMINAL_PASSWORD` | HTTP Basic password. **Set it** or the shell is open to everyone | unset (no auth) |
 | `TERMINAL_USER`     | HTTP Basic username                                  | `admin` |
 | `PORT`              | Port to listen on                                    | `4000`  |
+| `UPLOAD_DIR`        | Upload folder (Docker uses `alpine-root/root/upload`, i.e. `/root/upload` in Alpine) | `uploads` |
 | `SECRET_KEY`        | Flask secret key                                     | random  |
 
 ## Deploy on Render

@@ -49,6 +49,7 @@ def parse_args():
     parser.add_argument("--debug", action="store_true", help="debug the server")
     parser.add_argument("--version", action="store_true", help="print version and exit")
     parser.add_argument("--command", default="bash", help="command to run in the terminal")
+    parser.add_argument("--upload-dir", default=os.getenv("UPLOAD_DIR") or "uploads", help="folder for uploaded/downloadable files")
     parser.add_argument("--cmd-args", default="", help="arguments for the command, e.g. --cmd-args='arg1 arg2 --flag'")
     return parser.parse_args()
 
@@ -66,7 +67,7 @@ def main():
     )
     logging.getLogger("werkzeug").setLevel(logging.ERROR)
 
-    app = create_app([args.command, *shlex.split(args.cmd_args)])
+    app = create_app([args.command, *shlex.split(args.cmd_args)], args.upload_dir)
     logging.info("serving on http://%s:%s", args.host, args.port)
     socketio.run(app, host=args.host, port=args.port, debug=args.debug, allow_unsafe_werkzeug=True)
     return 0
