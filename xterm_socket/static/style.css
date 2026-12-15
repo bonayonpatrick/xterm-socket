@@ -35,3 +35,8 @@ body { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: fle
 .key:active { background: #4a4a4a; }
 .key.once { background: #2e7d32; }
 .key.locked { background: #1565c0; }
+
+/* desktop (mouse + hover): the physical keyboard is enough, hide the key bar */
+@media (hover: hover) and (pointer: fine) {
+    #keybar { display: none; }
+}
