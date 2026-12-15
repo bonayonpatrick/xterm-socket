@@ -10,3 +10,4 @@ alpine-root
 uploads
 *.gz
 proot
+prompt.txt
